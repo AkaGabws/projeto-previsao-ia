@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+# Para o deploy (PostgreSQL), já vamos deixar aqui
+psycopg2-binary

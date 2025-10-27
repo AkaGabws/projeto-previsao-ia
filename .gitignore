@@ -1,0 +1,17 @@
+
+backend/venv/
+backend/__pycache__/
+backend/test.db
+backend/vendas.csv
+backend/modelo_produto_*.pkl
+*.pyc
+
+
+frontend/node_modules/
+frontend/dist/
+frontend/.npm/
+npm-debug.log*
+
+
+.vscode/
+.DS_Store
