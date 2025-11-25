@@ -2,5 +2,12 @@ fastapi
 uvicorn[standard]
 sqlalchemy
 pydantic
+python-dotenv
 # Para o deploy (PostgreSQL), já vamos deixar aqui
 psycopg2-binary
+# Para IA/ML
+statsmodels
+joblib
+pandas
+numpy
+scipy

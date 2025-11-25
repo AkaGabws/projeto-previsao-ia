@@ -1,5 +1,6 @@
 // src/App.jsx
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { FaShoppingCart, FaUser } from 'react-icons/fa';
 import PaginaAdmin from './pages/PaginaAdmin';
 import PaginaLoja from './pages/PaginaLoja';
 import PaginaInicial from './pages/PaginaInicial'; 
@@ -16,8 +17,8 @@ function Navegacao() {
         <Link to="/admin">PAINEL ADMIN (Vendedor)</Link>
       </div>
       <div className="nav-icons">
-        <span>🛒</span>
-        <span>👤</span> 
+        <span><FaShoppingCart /></span>
+        <span><FaUser /></span> 
       </div>
     </nav>
   );

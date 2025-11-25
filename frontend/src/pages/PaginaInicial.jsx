@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { FaStar, FaCheck } from 'react-icons/fa';
 import './PaginaInicial.css'; 
 
 
@@ -9,7 +10,7 @@ function PaginaInicial() {
     <div className="hero-container">
       <div className="hero-text">
         <div className="hero-reviews">
-          <span>⭐ 5.0</span> (Baseado em 1.200+ reviews)
+          <span><FaStar style={{ marginRight: '0.25rem', color: '#FFD700' }} /> 5.0</span> (Baseado em 1.200+ reviews)
         </div>
         
         <h1>A LOJA Nº1 DO BRASIL</h1>
@@ -24,9 +25,9 @@ function PaginaInicial() {
         </Link>
         
         <div className="hero-badges">
-          <div>✔️ 100% Puro</div>
-          <div>✔️ Importado</div>
-          <div>✔️ 30 Dias de Garantia</div>
+          <div><FaCheck style={{ marginRight: '0.5rem', color: '#28a745' }} /> 100% Puro</div>
+          <div><FaCheck style={{ marginRight: '0.5rem', color: '#28a745' }} /> Importado</div>
+          <div><FaCheck style={{ marginRight: '0.5rem', color: '#28a745' }} /> 30 Dias de Garantia</div>
         </div>
       </div>
     </div>

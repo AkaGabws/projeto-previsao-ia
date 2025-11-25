@@ -4,11 +4,15 @@ import Cards from 'react-credit-cards-2';
 import 'react-credit-cards-2/dist/es/styles-compiled.css';
 import './ModalPagamento.css'; 
 
-function ModalPagamento({ produto, onClose, onConfirm }) {
+function ModalPagamento({ produto, quantidade = 1, onQuantidadeChange, onClose, onConfirm }) {
   const [metodo, setMetodo] = useState('cartao'); 
   
+  const valorTotal = produto ? produto.preco_venda * quantidade : 0;
   
-  const [chavePix] = useState(() => '00020126330014br.gov.bcb.pix0111' + (Math.random() * 1e10).toString(10).substring(0,10) + '5204000053039865405' + produto.preco_venda.toFixed(2).replace('.', '') + '5802BR5913' + produto.nome.substring(0,13).replace(' ', '') + '6009SAO PAULO62070503***6304AD2F');
+  const [chavePix] = useState(() => {
+    if (!produto) return '';
+    return '00020126330014br.gov.bcb.pix0111' + (Math.random() * 1e10).toString(10).substring(0,10) + '5204000053039865405' + valorTotal.toFixed(2).replace('.', '') + '5802BR5913' + produto.nome.substring(0,13).replace(' ', '') + '6009SAO PAULO62070503***6304AD2F';
+  });
   
   const [orderId] = useState(() => Math.floor(10000000 + Math.random() * 90000000));
  
@@ -40,7 +44,17 @@ function ModalPagamento({ produto, onClose, onConfirm }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    onConfirm(produto.id); 
+    if (quantidade <= 0) {
+      alert("Quantidade deve ser maior que zero");
+      return;
+    }
+    
+    if (quantidade > produto.estoque_atual) {
+      alert(`Quantidade solicitada (${quantidade}) excede o estoque disponível (${produto.estoque_atual})`);
+      return;
+    }
+    
+    onConfirm(produto.id, quantidade); 
   };
 
   return (
@@ -53,7 +67,39 @@ function ModalPagamento({ produto, onClose, onConfirm }) {
        
         <div className="produto-info">
           <strong>{produto.nome}</strong>
-          <p>Valor: R$ {produto.preco_venda.toFixed(2)}</p>
+          <div style={{ marginTop: '0.5rem' }}>
+            <label style={{ display: 'block', marginBottom: '0.25rem', fontWeight: 600 }}>
+              Quantidade:
+            </label>
+            <input
+              type="number"
+              min="1"
+              max={produto.estoque_atual}
+              value={quantidade}
+              onChange={(e) => {
+                const qty = parseInt(e.target.value) || 1;
+                if (qty >= 1 && qty <= produto.estoque_atual) {
+                  onQuantidadeChange(qty);
+                }
+              }}
+              style={{
+                width: '80px',
+                padding: '0.5rem',
+                border: '1px solid #ccc',
+                borderRadius: '4px',
+                fontSize: '1rem'
+              }}
+            />
+            <span style={{ marginLeft: '0.5rem', color: '#666' }}>
+              (Disponível: {produto.estoque_atual})
+            </span>
+          </div>
+          <p style={{ marginTop: '0.5rem' }}>
+            <strong>Valor unitário:</strong> R$ {produto.preco_venda.toFixed(2)}
+          </p>
+          <p style={{ marginTop: '0.25rem', fontSize: '1.1rem', fontWeight: 700 }}>
+            <strong>Total:</strong> R$ {valorTotal.toFixed(2)}
+          </p>
         </div>
 
         <div className="tabs">

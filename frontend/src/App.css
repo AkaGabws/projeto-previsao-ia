@@ -37,6 +37,11 @@
   display: flex;
   gap: 1.5rem;
   font-size: 1.25rem;
+  align-items: center;
+}
+
+.nav-icons svg {
+  vertical-align: middle;
 }
 
 
@@ -153,3 +158,80 @@
   transition: background-color 0.2s; align-self: flex-start;
 }
 .form-container button:hover { background-color: #218838; }
+
+.dashboard-container {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+/* Estilos para ícones inline com texto */
+button svg,
+span svg {
+  vertical-align: middle;
+  margin-right: 0.25rem;
+  display: inline-block;
+}
+
+button svg:only-child {
+  margin-right: 0;
+}
+
+.dashboard-container h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+/* Responsividade do Dashboard */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 1rem;
+  }
+  
+  .dashboard-container > div:first-child {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* Responsividade para Admin */
+@media (max-width: 768px) {
+  .admin-content {
+    padding: 1rem;
+  }
+  
+  .admin-header {
+    padding: 1rem;
+  }
+  
+  .admin-tabs {
+    padding: 0 1rem;
+    overflow-x: auto;
+  }
+  
+  .admin-table {
+    font-size: 0.85rem;
+  }
+  
+  .admin-table th,
+  .admin-table td {
+    padding: 0.5rem;
+  }
+  
+  .admin-table th:nth-child(3),
+  .admin-table td:nth-child(3) {
+    display: none; /* Esconde coluna de estoque em mobile */
+  }
+  
+  .nav-links {
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .main-nav {
+    padding: 1rem 2%;
+    flex-wrap: wrap;
+  }
+}

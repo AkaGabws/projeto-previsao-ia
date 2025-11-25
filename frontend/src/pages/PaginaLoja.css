@@ -10,6 +10,43 @@
   color: #333;
 }
 
+/* Responsividade */
+@media (max-width: 768px) {
+  .store-layout {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding: 1rem;
+  }
+  
+  .store-content {
+    padding: 1rem;
+  }
+  
+  .store-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .search-bar-placeholder {
+    margin: 0;
+    width: 100%;
+  }
+  
+  .banners-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+}
 
 .sidebar {
   width: 240px;
