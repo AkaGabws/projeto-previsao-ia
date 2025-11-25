@@ -212,18 +212,22 @@ projeto-previsao/
 
 ## 🚀 Deploy
 
-Para fazer deploy do projeto, consulte o arquivo [DEPLOY.md](./DEPLOY.md) que contém um guia completo passo a passo.
+Para fazer deploy do projeto, consulte os guias:
 
-### Resumo Rápido
+- **[DEPLOY_RENDER.md](./DEPLOY_RENDER.md)** - Guia simplificado para Render (Recomendado)
+- **[DEPLOY.md](./DEPLOY.md)** - Guia completo com múltiplas opções
+
+### Resumo Rápido (Render)
 
 1. **Frontend (Vercel)**:
    - Conecte o repositório GitHub ao Vercel
    - Configure `Root Directory` como `frontend`
-   - Adicione variável `VITE_API_URL` com a URL do backend
+   - Adicione variável `VITE_API_URL` com a URL do backend (após deploy)
 
-2. **Backend (Railway/Render)**:
-   - Conecte o repositório GitHub
+2. **Backend (Render)**:
+   - Conecte o repositório GitHub ao Render
+   - Crie um "Web Service"
    - Configure `Root Directory` como `backend`
-   - Adicione variáveis de ambiente: `DATABASE_URL`, `CORS_ORIGINS`, `DEBUG`
+   - Adicione variáveis: `DATABASE_URL`, `CORS_ORIGINS`, `DEBUG`, `PORT`
 
-Para mais detalhes, veja [DEPLOY.md](./DEPLOY.md).
+Para instruções detalhadas, veja [DEPLOY_RENDER.md](./DEPLOY_RENDER.md).

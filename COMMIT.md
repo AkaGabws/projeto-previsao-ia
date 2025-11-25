@@ -17,7 +17,7 @@ git commit -m "feat: adiciona melhorias, ícones e prepara para deploy
 - Substitui emojis por ícones do react-icons
 - Adiciona sistema de notificações toast
 - Melhora validações e tratamento de erros
-- Adiciona configurações para deploy (Vercel, Railway, Render)
+- Adiciona configurações para deploy (Vercel, Render)
 - Cria arquivo de configuração de API com variáveis de ambiente"
 
 # 4. Fazer push (se já tiver remote configurado)

@@ -1,12 +1,12 @@
 # Guia de Deploy - Projeto Previsão
 
-Este guia explica como fazer deploy do projeto no Vercel (Frontend) e Railway/Render (Backend).
+Este guia explica como fazer deploy do projeto no Vercel (Frontend) e Render/Fly.io (Backend).
 
 ## 📋 Pré-requisitos
 
 - Conta no GitHub
 - Conta no [Vercel](https://vercel.com) (gratuita)
-- Conta no [Railway](https://railway.app) ou [Render](https://render.com) (gratuitas)
+- Conta no [Render](https://render.com) ou [Fly.io](https://fly.io) (gratuitas)
 
 ## 🚀 Passo 1: Preparar o Repositório Git
 
@@ -56,10 +56,10 @@ git push -u origin main
 Na seção "Environment Variables", adicione:
 
 ```
-VITE_API_URL=https://seu-backend-url.railway.app
+VITE_API_URL=https://seu-backend-url.onrender.com
 ```
 
-**Importante**: Substitua `https://seu-backend-url.railway.app` pela URL do seu backend (você obterá isso após fazer o deploy do backend).
+**Importante**: Substitua `https://seu-backend-url.onrender.com` pela URL do seu backend (você obterá isso após fazer o deploy do backend).
 
 ### 2.3 Deploy
 
@@ -69,38 +69,7 @@ VITE_API_URL=https://seu-backend-url.railway.app
 
 ## ⚙️ Passo 3: Deploy do Backend
 
-### Opção A: Railway (Recomendado)
-
-#### 3.1 Criar projeto no Railway
-
-1. Acesse [Railway](https://railway.app)
-2. Faça login com GitHub
-3. Clique em "New Project"
-4. Selecione "Deploy from GitHub repo"
-5. Escolha o repositório `projeto-previsao`
-6. Configure:
-   - **Root Directory**: `backend`
-   - Railway detectará automaticamente que é Python
-
-#### 3.2 Configurar Variáveis de Ambiente
-
-No painel do Railway, vá em "Variables" e adicione:
-
-```
-DATABASE_URL=sqlite:///./test.db
-CORS_ORIGINS=https://seu-frontend.vercel.app
-DEBUG=false
-```
-
-**Importante**: Substitua `https://seu-frontend.vercel.app` pela URL do seu frontend no Vercel.
-
-#### 3.3 Deploy
-
-1. Railway fará o deploy automaticamente
-2. Anote a URL do backend (ex: `projeto-previsao-production.up.railway.app`)
-3. A URL estará disponível em "Settings" > "Domains"
-
-### Opção B: Render
+### Opção A: Render (Recomendado - Gratuito)
 
 #### 3.1 Criar serviço no Render
 
@@ -126,11 +95,66 @@ DEBUG=false
 PORT=10000
 ```
 
+**Importante**: Substitua `https://seu-frontend.vercel.app` pela URL do seu frontend no Vercel.
+
 #### 3.3 Deploy
 
 1. Clique em "Create Web Service"
-2. Aguarde o deploy completar
+2. Aguarde o deploy completar (pode levar alguns minutos)
 3. Anote a URL do backend (ex: `projeto-previsao-backend.onrender.com`)
+
+**Nota**: No plano gratuito do Render, o serviço "dorme" após 15 minutos de inatividade. O primeiro acesso após dormir pode levar ~30 segundos para acordar.
+
+### Opção B: Fly.io (Alternativa Gratuita)
+
+#### 3.1 Instalar Fly CLI
+
+```bash
+# Windows (PowerShell)
+iwr https://fly.io/install.ps1 -useb | iex
+
+# Ou baixe de https://fly.io/docs/getting-started/installing-flyctl/
+```
+
+#### 3.2 Criar aplicação
+
+```bash
+cd backend
+fly launch
+```
+
+Siga as instruções:
+- Escolha um nome para a app (ex: `projeto-previsao-backend`)
+- Escolha uma região próxima
+- Não crie banco de dados ainda (pode usar SQLite)
+
+#### 3.3 Configurar variáveis de ambiente
+
+```bash
+fly secrets set DATABASE_URL="sqlite:///./test.db"
+fly secrets set CORS_ORIGINS="https://seu-frontend.vercel.app"
+fly secrets set DEBUG="false"
+```
+
+#### 3.4 Deploy
+
+```bash
+fly deploy
+```
+
+A URL será: `https://projeto-previsao-backend.fly.dev`
+
+### Opção C: Cyclic.sh (Alternativa Gratuita)
+
+1. Acesse [Cyclic](https://cyclic.sh)
+2. Faça login com GitHub
+3. Clique em "Deploy Now"
+4. Selecione o repositório
+5. Configure:
+   - **Root Directory**: `backend`
+   - Cyclic detectará automaticamente Python
+6. Adicione variáveis de ambiente na interface
+7. Deploy automático após push no GitHub
 
 ## 🔄 Passo 4: Atualizar URLs
 
@@ -147,13 +171,20 @@ CORS_ORIGINS=https://seu-frontend.vercel.app
 Após obter a URL do backend, atualize a variável `VITE_API_URL` no Vercel:
 
 ```
-VITE_API_URL=https://seu-backend-url.railway.app
+VITE_API_URL=https://seu-backend-url.onrender.com
+```
+
+Ou se usar Fly.io:
+```
+VITE_API_URL=https://projeto-previsao-backend.fly.dev
 ```
 
 ### 4.3 Fazer novo deploy
 
 - **Frontend**: O Vercel fará redeploy automaticamente quando você atualizar a variável
-- **Backend**: Reinicie o serviço no Railway/Render após atualizar as variáveis
+- **Backend**: 
+  - **Render**: Reinicie o serviço após atualizar as variáveis
+  - **Fly.io**: Execute `fly deploy` após atualizar os secrets
 
 ## 📝 Notas Importantes
 
@@ -161,8 +192,10 @@ VITE_API_URL=https://seu-backend-url.railway.app
 
 - **Desenvolvimento**: SQLite (arquivo local)
 - **Produção**: 
-  - Railway: SQLite funciona, mas dados são perdidos ao reiniciar
-  - Para persistência, considere usar PostgreSQL (Railway oferece gratuitamente)
+  - **Render/Fly.io**: SQLite funciona, mas dados são perdidos ao reiniciar
+  - **Para persistência**: Considere usar PostgreSQL
+    - Render oferece PostgreSQL gratuito (limite de 90 dias)
+    - Fly.io oferece Postgres com volume persistente
 
 ### Modelos de IA (.pkl)
 
@@ -180,7 +213,7 @@ VITE_API_URL=https://seu-backend-url.railway.app
 Após o deploy, verifique:
 
 1. ✅ Frontend acessível no Vercel
-2. ✅ Backend acessível no Railway/Render
+2. ✅ Backend acessível no Render/Fly.io
 3. ✅ API respondendo em `/docs` (Swagger UI)
 4. ✅ Frontend conseguindo fazer requisições ao backend
 5. ✅ CORS configurado corretamente
@@ -199,13 +232,26 @@ Após o deploy, verifique:
 
 ### Backend não inicia
 
-- Verifique os logs no Railway/Render
+- Verifique os logs no Render/Fly.io
 - Certifique-se de que todas as dependências estão no `requirements.txt`
-- Verifique se a porta está configurada corretamente (`$PORT`)
+- Verifique se a porta está configurada corretamente (`$PORT` ou `8080` para Fly.io)
+- **Render**: O serviço pode estar "dormindo", aguarde ~30 segundos no primeiro acesso
 
 ## 📚 Recursos
 
 - [Documentação Vercel](https://vercel.com/docs)
-- [Documentação Railway](https://docs.railway.app)
 - [Documentação Render](https://render.com/docs)
+- [Documentação Fly.io](https://fly.io/docs)
+- [Documentação Cyclic](https://docs.cyclic.sh)
+
+## 💡 Comparação de Serviços Gratuitos
+
+| Serviço | Plano Gratuito | Dorme após inatividade | Tempo de Wake | Recomendado |
+|---------|---------------|----------------------|---------------|-------------|
+| **Render** | ✅ Sim | ✅ Sim (15 min) | ~30s | ⭐⭐⭐⭐⭐ |
+| **Fly.io** | ✅ Sim | ✅ Sim (configurável) | ~5s | ⭐⭐⭐⭐ |
+| **Cyclic** | ✅ Sim | ❌ Não | Instantâneo | ⭐⭐⭐⭐ |
+| **Railway** | ❌ Não mais | - | - | ❌ |
+
+**Recomendação**: Use **Render** para começar (mais fácil) ou **Fly.io** se quiser melhor performance.
 
