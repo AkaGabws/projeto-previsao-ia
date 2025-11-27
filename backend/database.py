@@ -12,6 +12,11 @@ SQLALCHEMY_DATABASE_URL = os.getenv(
     "sqlite:///./test.db"
 )
 
+# Ajuste para PostgreSQL: algumas URLs do Render vêm com postgres://
+# mas o SQLAlchemy moderno prefere postgresql://
+if SQLALCHEMY_DATABASE_URL.startswith("postgres://"):
+    SQLALCHEMY_DATABASE_URL = SQLALCHEMY_DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
 # Para SQLite, precisamos de connect_args para foreign keys
 connect_args = {}
 if SQLALCHEMY_DATABASE_URL.startswith("sqlite"):

@@ -30,10 +30,23 @@ app = FastAPI(
 model_cache = {}
 
 # --- Configuração do CORS ---
-cors_origins = os.getenv(
-    "CORS_ORIGINS", 
-    "http://localhost:3000,http://localhost:5173"
-).split(",")
+# Em desenvolvimento, aceita localhost e 127.0.0.1 em várias portas
+cors_origins_env = os.getenv("CORS_ORIGINS", "")
+if cors_origins_env:
+    # Se CORS_ORIGINS estiver definido, usa ele
+    cors_origins = [origin.strip() for origin in cors_origins_env.split(",")]
+else:
+    # Em desenvolvimento local, aceita várias combinações
+    cors_origins = [
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:5173",
+        "http://localhost:5174",  # Porta alternativa do Vite
+        "http://127.0.0.1:5174",
+    ]
+
+logger.info(f"CORS configurado para aceitar origens: {cors_origins}")
 
 app.add_middleware(
     CORSMiddleware,
@@ -56,7 +69,21 @@ async def global_exception_handler(request, exc):
 @app.get("/")
 def read_root():
     """ Rota principal da API """
-    return {"Status": "API de Previsão de Produtos OK"}
+    return {
+        "Status": "API de Previsão de Produtos OK",
+        "message": "Backend está funcionando corretamente",
+        "cors_origins": cors_origins
+    }
+
+@app.get("/health")
+def health_check():
+    """ Rota de verificação de saúde da API """
+    return {
+        "status": "healthy",
+        "message": "API está funcionando",
+        "cors_enabled": True,
+        "cors_origins": cors_origins
+    }
 
 # --- Endpoints de Produtos (Corrigidos) ---
 
