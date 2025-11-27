@@ -1,10 +1,9 @@
 // src/pages/PaginaLoja.jsx
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import axios from 'axios';
 import ModalPagamento from '../components/ModalPagamento';
 import ToastContainer from '../components/ToastContainer';
 import { useToast } from '../hooks/useToast';
-import { API_URL } from '../config/api';
+import api from '../config/api';
 import './PaginaLoja.css';
 
 
@@ -28,7 +27,7 @@ function PaginaLoja() {
   const fetchProdutos = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${API_URL}/produtos/`);
+      const response = await api.get('/produtos/');
       setProdutos(response.data);
     } catch (err) {
       console.error("Erro ao buscar produtos:", err);
@@ -46,7 +45,7 @@ function PaginaLoja() {
     const novaVenda = { produto_id: produtoId, quantidade };
     try {
       setLoading(true);
-      await axios.post(`${API_URL}/vendas/`, novaVenda);
+      await api.post('/vendas/', novaVenda);
       fetchProdutos(); 
       success("Compra realizada com sucesso!");
     } catch (err) {

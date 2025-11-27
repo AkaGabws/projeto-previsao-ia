@@ -1,12 +1,11 @@
 // src/pages/PaginaAdmin.jsx
 import { useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
 import { FaRobot, FaSync, FaExclamationTriangle, FaCheck, FaTimes } from 'react-icons/fa';
 import '../App.css'; 
 import ModalPrevisao from '../components/ModalPrevisao';
 import ToastContainer from '../components/ToastContainer';
 import { useToast } from '../hooks/useToast';
-import { API_URL } from '../config/api';
+import api from '../config/api';
 
 function PaginaAdmin() {
   const [produtos, setProdutos] = useState([]);
@@ -37,7 +36,7 @@ function PaginaAdmin() {
   const fetchProdutos = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${API_URL}/produtos/`);
+      const response = await api.get('/produtos/');
       setProdutos(response.data);
     } catch (err) {
       console.error("Erro ao buscar produtos:", err);
@@ -79,10 +78,10 @@ function PaginaAdmin() {
     try {
       setLoading(true);
       if (editingProduto) {
-        await axios.put(`${API_URL}/produtos/${editingProduto.id}`, produtoData);
+        await api.put(`/produtos/${editingProduto.id}`, produtoData);
         success('Produto atualizado com sucesso!');
       } else {
-        await axios.post(`${API_URL}/produtos/`, produtoData);
+        await api.post('/produtos/', produtoData);
         success('Produto cadastrado com sucesso!');
       }
       
@@ -118,7 +117,7 @@ function PaginaAdmin() {
     
     try {
       setLoading(true);
-      await axios.delete(`${API_URL}/produtos/${produtoId}`);
+      await api.delete(`/produtos/${produtoId}`);
       success('Produto deletado com sucesso!');
       fetchProdutos();
       // Recarregar dashboard se estiver na aba
@@ -137,7 +136,7 @@ function PaginaAdmin() {
   const fetchDashboard = useCallback(async () => {
     try {
       setLoadingDashboard(true);
-      const response = await axios.get(`${API_URL}/dashboard/previsoes`);
+      const response = await api.get('/dashboard/previsoes');
       setDashboardData(response.data);
     } catch (err) {
       console.error("Erro ao buscar dashboard:", err);
@@ -156,7 +155,7 @@ function PaginaAdmin() {
   const handleTreinarModelo = useCallback(async (produtoId) => {
     try {
       setTreinandoProduto(produtoId);
-      const response = await axios.post(`${API_URL}/treinar/${produtoId}`);
+      const response = await api.post(`/treinar/${produtoId}`);
       success(`Modelo treinado com sucesso! Ordem: ${response.data.ordem.join(',')}`);
       
       // Recarregar dashboard se estiver na aba
@@ -179,7 +178,7 @@ function PaginaAdmin() {
     
     try {
       setTreinandoTodos(true);
-      const response = await axios.post(`${API_URL}/treinar/todos`);
+      const response = await api.post('/treinar/todos');
       success(
         `Treinamento concluído! ${response.data.modelos_treinados} modelos treinados, ` +
         `${response.data.modelos_falhados} falharam, ${response.data.produtos_sem_vendas} sem vendas suficientes.`
@@ -217,7 +216,7 @@ function PaginaAdmin() {
 
     let previsaoData;
     try {
-      const response = await axios.get(`${API_URL}/previsao/${produto.id}`);
+      const response = await api.get(`/previsao/${produto.id}`);
       previsaoData = response.data; // Sucesso!
     } catch (err) {
       const errorMsg = err.response?.data?.detail || "Erro desconhecido ao prever.";
